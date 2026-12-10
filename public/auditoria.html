@@ -35,6 +35,27 @@
         </div>
         <button class="primary" type="submit">Entrar al tablero</button>
       </form>
+      <form id="register" hidden>
+        <div class="field">
+          <label for="register-email">Correo electrónico</label>
+          <input id="register-email" type="email" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="register-password">Contraseña</label>
+          <input id="register-password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="password-hint">
+          <p id="password-hint" class="auth-hint">Al menos 8 caracteres.</p>
+        </div>
+        <div class="field">
+          <label for="register-confirmation">Repite la contraseña</label>
+          <input id="register-confirmation" type="password" autocomplete="new-password" minlength="8" required>
+        </div>
+        <button class="primary" type="submit">Crear cuenta</button>
+      </form>
+      <p id="auth-notice" class="auth-notice" role="status"></p>
+      <div class="auth-actions" hidden>
+        <button id="auth-toggle" type="button" class="quiet">Crear una cuenta</button>
+        <button id="auth-resend" type="button" class="quiet" hidden>Reenviar confirmación</button>
+      </div>
     </section>
     <div id="workspace" hidden>
       <section class="scan-panel" aria-labelledby="scan-title">

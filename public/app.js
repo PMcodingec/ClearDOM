@@ -1,3 +1,4 @@
+import { bindAuth } from './auth.js';
 import { element, findingCard } from './findings.js';
 
 const get = (selector) => document.querySelector(selector);
@@ -145,23 +146,6 @@ document.querySelectorAll('.sample').forEach((button) => {
 });
 rescan.addEventListener('click', () => { if (lastInput) void run(lastInput); });
 
-get('#login').addEventListener('submit', async (event) => {
-  event.preventDefault();
-  const submit = event.submitter;
-  submit.disabled = true;
-  notice.textContent = 'Iniciando sesión…';
-  try {
-    const { error } = await db.auth.signInWithPassword({
-      email: get('#email').value, password: get('#password').value,
-    });
-    notice.textContent = error ? 'No se pudo iniciar sesión. Verifica tus credenciales.' : '';
-    if (!error) event.target.reset();
-  } catch {
-    notice.textContent = 'Supabase no respondió. Intenta de nuevo.';
-  } finally {
-    submit.disabled = false;
-  }
-});
 get('#logout').addEventListener('click', async () => {
   const { error } = await db.auth.signOut({ scope: 'local' });
   notice.textContent = error ? 'No se pudo cerrar sesión.' : '';
@@ -177,6 +161,7 @@ async function start() {
     return;
   }
   db = window.supabase.createClient(config.url, config.key);
+  bindAuth(db.auth, config);
   db.auth.onAuthStateChange((_event, next) => applySession(next));
 }
 

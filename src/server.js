@@ -13,6 +13,7 @@ if (!local && (!url || !key)) throw new Error('Configura SUPABASE_URL y SUPABASE
 
 const app = express();
 const active = new Set();
+const registration = !local && process.env.PUBLIC_REGISTRATION !== 'false';
 const allowed = new Set((process.env.AUDIT_ALLOWED_EMAILS ?? '').split(',')
   .map((email) => email.trim().toLowerCase()).filter(Boolean));
 const appDir = fileURLToPath(new URL('../public/', import.meta.url));
@@ -20,7 +21,7 @@ const sdk = fileURLToPath(new URL('../node_modules/@supabase/supabase-js/dist/um
 app.disable('x-powered-by');
 app.use(express.json({ limit: '4kb' }));
 app.get('/healthz', (_request, response) => response.json({ ok: true, mode: local ? 'local' : 'supabase' }));
-app.get('/api/config', (_request, response) => response.json({ url, key, local }));
+app.get('/api/config', (_request, response) => response.json({ url, key, local, registration }));
 app.get('/vendor/supabase.js', (_request, response) => response.sendFile(sdk));
 app.get('/auditoria', (_request, response) => response.sendFile('auditoria.html', { root: appDir }));
 app.use(express.static(appDir));
@@ -38,7 +39,7 @@ async function authorize(request, response, next) {
   });
   const { data, error } = await db.auth.getUser(token);
   if (error || !data.user) return response.status(401).json({ error: 'Tu sesión venció. Vuelve a iniciar sesión.' });
-  if (allowed.size && !allowed.has(data.user.email?.toLowerCase())) {
+  if (!registration && allowed.size && !allowed.has(data.user.email?.toLowerCase())) {
     return response.status(403).json({ error: 'Esta cuenta no tiene acceso a la demo.' });
   }
   request.auditAccess = { db, owner: data.user.id };

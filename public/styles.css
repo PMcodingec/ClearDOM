@@ -51,6 +51,11 @@ h2 { font-size: 1.125rem; font-weight: 700; letter-spacing: -.015em; }
 .entry { max-width: 28rem; }
 .entry form, .scan-row { display: grid; gap: .75rem; }
 .entry button { justify-self: start; margin-top: .25rem; }
+.auth-hint, .auth-notice { color: var(--muted); font-size: .875rem; }
+.auth-hint { margin-top: .375rem; }
+.auth-notice:not(:empty) { margin-top: 1rem; }
+.auth-notice[data-state="error"] { color: #ff9da9; }
+.auth-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
 label { display: block; font-size: .875rem; font-weight: 650; margin-bottom: .375rem; }
 input, button, select { font: inherit; border-radius: .5rem; min-height: 2.75rem; }
 input, select { min-width: 0; width: 100%; border: 1px solid var(--control-border); padding: .5rem .625rem; background: var(--paper); color: var(--ink); }

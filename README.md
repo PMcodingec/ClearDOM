@@ -14,7 +14,9 @@ supabase db push
 Copy-Item .env.example .env
 ```
 
-Configura `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY` en `.env`. Crea una cuenta confirmada en Supabase Auth y, para una demo compartida, incluye su correo en `AUDIT_ALLOWED_EMAILS`. Ejecuta `npm start` y abre http://127.0.0.1:3000. Si Chrome ya está instalado, puedes usar `CHROMIUM_CHANNEL=chrome`.
+Configura `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY` en `.env`. Ejecuta `npm start` y abre http://127.0.0.1:3000. Si Chrome ya está instalado, puedes usar `CHROMIUM_CHANNEL=chrome`.
+
+En `/auditoria`, **Crear una cuenta** usa el registro por correo y contraseña de Supabase Auth. Si el proyecto exige confirmación, agrega `https://cleardom.onrender.com/auditoria` y las URLs locales que uses a las Redirect URLs de Supabase, y configura SMTP propio para enviar correos fuera del equipo del proyecto. El registro y el acceso de cuentas autenticadas están habilitados por defecto. Para una demo cerrada, configura `PUBLIC_REGISTRATION=false` y `AUDIT_ALLOWED_EMAILS` con las cuentas autorizadas.
 
 La aplicación utiliza la clave pública y el JWT de cada usuario. La migración restringe los reportes por propietario y habilita Postgres Changes. En dos pestañas con la misma cuenta, inicia un escaneo en una y observa el resultado en la otra.
 
@@ -31,7 +33,7 @@ Puedes ejecutar `npm start` sin `.env` para probar el motor en modo local. En es
 
 El Dockerfile construye el servidor y Chromium. El host debe permitir el sandbox de Chromium para el usuario sin privilegios. Configura las variables de Supabase y de acceso fuera de la imagen. Para una presentación se puede publicar el puerto local mediante un Quick Tunnel de Cloudflare con Supabase Auth activo y la lista de cuentas autorizadas configurada. El enlace dura mientras corren ambos procesos.
 
-En Render, crea un **Web Service** enlazado a `PMcodingec/ClearDOM`, rama `main`, con runtime **Docker**, Dockerfile en `./Dockerfile` y health check `/healthz`. Configura `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `AUDIT_ALLOWED_EMAILS` y `OPENAI_API_KEY` como variables del servicio. Render proporciona `PORT` y la imagen ya define `HOST=0.0.0.0`. Deja `CHROMIUM_CHANNEL` sin configurar para usar Chromium de Playwright. Tras el despliegue, comprueba un escaneo desde el tablero además del health check.
+En Render, crea un **Web Service** enlazado a `PMcodingec/ClearDOM`, rama `main`, con runtime **Docker**, Dockerfile en `./Dockerfile` y health check `/healthz`. Configura `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` y `OPENAI_API_KEY` como variables del servicio. Render proporciona `PORT` y la imagen ya define `HOST=0.0.0.0`. Deja `CHROMIUM_CHANNEL` sin configurar para usar Chromium de Playwright. Tras el despliegue, comprueba un escaneo desde el tablero además del health check.
 
 Cada auditoría cubre una página HTML a tamaño de escritorio. Los resultados automáticos se complementan con pruebas manuales.
 
