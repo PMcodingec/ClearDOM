@@ -31,6 +31,8 @@ Puedes ejecutar `npm start` sin `.env` para probar el motor en modo local. En es
 
 El Dockerfile construye el servidor y Chromium. El host debe permitir el sandbox de Chromium para el usuario sin privilegios. Configura las variables de Supabase y de acceso fuera de la imagen. Para una presentación se puede publicar el puerto local mediante un Quick Tunnel de Cloudflare con Supabase Auth activo y la lista de cuentas autorizadas configurada. El enlace dura mientras corren ambos procesos.
 
+En Render, crea un **Web Service** enlazado a `PMcodingec/ClearDOM`, rama `main`, con runtime **Docker**, Dockerfile en `./Dockerfile` y health check `/healthz`. Configura `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `AUDIT_ALLOWED_EMAILS` y `OPENAI_API_KEY` como variables del servicio. Render proporciona `PORT` y la imagen ya define `HOST=0.0.0.0`. Deja `CHROMIUM_CHANNEL` sin configurar para usar Chromium de Playwright. Tras el despliegue, comprueba un escaneo desde el tablero además del health check.
+
 Cada auditoría cubre una página HTML a tamaño de escritorio. Los resultados automáticos se complementan con pruebas manuales.
 
 ## Parches con IA y referencias WCAG

@@ -1,3 +1,5 @@
+import { parseExpression } from '@babel/parser';
+
 const embeddingModel = 'text-embedding-3-small';
 const dimensions = 384;
 
@@ -49,7 +51,7 @@ const outputSchema = {
   required: ['patch', 'explanation', 'verify'],
 };
 
-export async function createPatch({ finding, node, format, guidance }) {
+async function propose({ finding, node, format, guidance }, retry) {
   const model = process.env.OPENAI_PATCH_MODEL || 'gpt-4.1-mini';
   const result = await requestAI('chat/completions', {
     model,
@@ -65,8 +67,11 @@ export async function createPatch({ finding, node, format, guidance }) {
           'Usa solo los criterios WCAG proporcionados. No escribas citas ni URLs en la respuesta.',
           'Conserva atributos funcionales, rutas, estructura y conducta que puedas observar.',
           'Devuelve el fragmento de reemplazo en el formato pedido, sin Markdown. Evita scripts y manejadores nuevos.',
+          'En React devuelve una expresión JSX válida. Usa un fragmento si hay varias raíces y cierra las etiquetas vacías con />.',
+          'Si falta la etiqueta de un campo, prefiere una etiqueta visible con for, o htmlFor en JSX, asociada al id real del campo.',
           'No inventes destinos, textos alternativos ni acciones. Si falta contexto indispensable, devuelve patch vacío y explica qué dato confirmar.',
           'En verify incluye una comprobación concreta. No afirmes que la corrección fue aplicada o validada.',
+          retry ? 'La propuesta anterior no se pudo analizar como JSX. Corrige la sintaxis del fragmento.' : '',
         ].join(' '),
       },
       {
@@ -91,4 +96,27 @@ export async function createPatch({ finding, node, format, guidance }) {
     throw new Error('La respuesta de IA no tiene el formato esperado.');
   }
   return { ...patch, patch: patch.patch.trim(), model };
+}
+
+function normalizeJsx(suggestion) {
+  if (!suggestion.patch) return suggestion;
+  const parserOptions = { plugins: ['jsx'] };
+  try {
+    parseExpression(suggestion.patch, parserOptions);
+    return suggestion;
+  } catch {
+    const wrapped = `<>\n${suggestion.patch}\n</>`;
+    parseExpression(wrapped, parserOptions);
+    return { ...suggestion, patch: wrapped };
+  }
+}
+
+export async function createPatch(options) {
+  const suggestion = await propose(options, false);
+  if (options.format !== 'react') return suggestion;
+  try {
+    return normalizeJsx(suggestion);
+  } catch {
+    return normalizeJsx(await propose(options, true));
+  }
 }
