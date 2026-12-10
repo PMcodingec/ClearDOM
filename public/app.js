@@ -82,6 +82,7 @@ function applySession(next) {
   report.replaceChildren();
   summary.textContent = 'Los hallazgos aparecerán aquí después del escaneo.';
   connection.textContent = user ? 'Conectando a Realtime…' : 'Sesión cerrada';
+  connection.dataset.state = 'offline';
   if (!user) return;
   // Defer SDK calls until the auth state callback has returned.
   setTimeout(() => {
@@ -96,6 +97,7 @@ function applySession(next) {
       .subscribe((status) => {
         if (currentUser !== user) return;
         connection.textContent = status === 'SUBSCRIBED' ? 'Realtime conectado' : 'Realtime reconectando…';
+        connection.dataset.state = status === 'SUBSCRIBED' ? 'online' : 'offline';
         if (status === 'SUBSCRIBED') void syncLatest(user);
       });
     void syncLatest(user);

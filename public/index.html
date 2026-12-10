@@ -3,57 +3,63 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ClearDOM · Auditoría de accesibilidad</title>
+  <meta name="description" content="Audita páginas públicas, encuentra barreras de accesibilidad y genera parches con referencias de WCAG 2.2.">
+  <title>ClearDOM · Auditoría de accesibilidad web</title>
   <link rel="stylesheet" href="/styles.css">
-  <script defer src="/vendor/supabase.js"></script>
-  <script type="module" src="/app.js"></script>
+  <link rel="stylesheet" href="/landing.css">
 </head>
 <body>
   <header class="masthead">
     <div class="frame header-inner">
-      <a class="wordmark" href="/">ClearDOM</a>
-      <div class="session"><span id="connection" aria-live="polite">Conectando…</span><button id="logout" class="quiet" hidden>Cerrar sesión</button></div>
+      <a class="wordmark" href="/"><span class="brand-mark" aria-hidden="true"></span>ClearDOM</a>
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="#flujo">Cómo funciona</a>
+        <a href="#criterios">Criterios y evidencia</a>
+        <a class="action-link quiet" href="/auditoria">Entrar</a>
+      </nav>
     </div>
   </header>
   <main class="frame">
-    <section class="intro">
-      <h1>Auditoría de accesibilidad web</h1>
-      <p>Escanea una página en Chromium. Revisa los hallazgos de axe-core, el elemento afectado y cómo corregirlo.</p>
-    </section>
-    <section id="auth" class="entry" hidden aria-labelledby="auth-title">
-      <h2 id="auth-title">Inicia sesión</h2>
-      <form id="login">
-        <label for="email">Correo electrónico</label>
-        <input id="email" type="email" autocomplete="username" required>
-        <label for="password">Contraseña</label>
-        <input id="password" type="password" autocomplete="current-password" required>
-        <button class="primary" type="submit">Entrar al tablero</button>
-      </form>
-    </section>
-    <div id="workspace" hidden>
-      <section class="scan-panel" aria-label="Nuevo escaneo">
-        <form id="scan">
-          <label for="target">URL de la página</label>
-          <div class="scan-row">
-            <input id="target" type="url" placeholder="https://ejemplo.com" required maxlength="2048">
-            <button class="primary" type="submit">Escanear página</button>
+    <section class="landing-hero" aria-labelledby="landing-title">
+      <div class="hero-copy">
+        <h1 id="landing-title">Encuentra barreras de accesibilidad en tu web</h1>
+        <p>Escanea una página pública, identifica el elemento afectado y genera una corrección con referencia a WCAG 2.2.</p>
+        <a class="action-link primary" href="/auditoria">Abrir auditoría</a>
+      </div>
+      <figure class="preview">
+        <div class="preview-window">
+          <div class="preview-bar"><span class="preview-dot" aria-hidden="true"></span>Auditoría de una página<span class="preview-status">Escaneo completado</span></div>
+          <div class="preview-content">
+            <div class="preview-finding"><strong>Botón sin nombre accesible</strong><span class="impact critical">Crítico</span></div>
+            <dl class="preview-code">
+              <div><dt>HTML detectado</dt><dd><code>&lt;button&gt;…&lt;/button&gt;</code></dd></div>
+              <div><dt>Parche sugerido</dt><dd><code>&lt;button aria-label="Abrir menú"&gt;…&lt;/button&gt;</code></dd></div>
+            </dl>
+            <p class="preview-reference">WCAG 2.2 · 4.1.2 Nombre, función, valor</p>
           </div>
-        </form>
-        <div class="sample-row">
-          <span>Prueba el antes y después</span>
-          <button type="button" class="quiet sample" data-sample="before">Muestra con fallos</button>
-          <button type="button" class="quiet sample" data-sample="fixed">Muestra corregida</button>
         </div>
-      </section>
-      <section class="results" aria-labelledby="results-title">
-        <div class="results-heading">
-          <div><h2 id="results-title">Resultados</h2><p id="scan-summary" aria-live="polite">Los hallazgos aparecerán aquí después del escaneo.</p></div>
-          <button id="rescan" type="button" class="quiet" hidden>Volver a escanear</button>
-        </div>
-        <div id="report"></div>
-      </section>
-    </div>
-    <p id="notice" role="status"></p>
+        <figcaption>Ejemplo de un hallazgo y su corrección</figcaption>
+      </figure>
+    </section>
+    <section id="flujo" class="landing-section" aria-labelledby="flow-title">
+      <h2 id="flow-title">De la URL al parche</h2>
+      <ol class="flow">
+        <li><h3>Escanea una página</h3><p>Chromium abre la URL pública y axe-core evalúa el DOM renderizado.</p></li>
+        <li><h3>Revisa los hallazgos</h3><p>Prioriza por impacto y consulta el selector y el HTML del elemento afectado.</p></li>
+        <li><h3>Genera una corrección</h3><p>Elige HTML, React o Tailwind. Copia la propuesta y comprueba el cambio en tu web.</p></li>
+      </ol>
+    </section>
+    <section id="criterios" class="landing-section platform" aria-labelledby="criteria-title">
+      <h2 id="criteria-title">Cada sugerencia parte del HTML real</h2>
+      <dl class="platform-list">
+        <div><dt>Evidencia del escaneo</dt><dd>El informe guarda el selector y el fragmento de código que activaron la regla de axe.</dd></div>
+        <div><dt>Referencias oficiales</dt><dd>ClearDOM busca en pgvector los criterios A y AA de WCAG 2.2 asociados al hallazgo y enlaza al W3C.</dd></div>
+        <div><dt>Revisión manual</dt><dd>El escaneo cubre las comprobaciones automatizables. Revisa también los hallazgos que necesitan contexto humano.</dd></div>
+      </dl>
+    </section>
   </main>
+  <footer class="site-footer">
+    <div class="frame footer-inner"><span>ClearDOM</span><a href="/auditoria">Entrar al tablero</a></div>
+  </footer>
 </body>
 </html>

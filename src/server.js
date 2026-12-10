@@ -22,6 +22,7 @@ app.use(express.json({ limit: '4kb' }));
 app.get('/healthz', (_request, response) => response.json({ ok: true, mode: local ? 'local' : 'supabase' }));
 app.get('/api/config', (_request, response) => response.json({ url, key, local }));
 app.get('/vendor/supabase.js', (_request, response) => response.sendFile(sdk));
+app.get('/auditoria', (_request, response) => response.sendFile('auditoria.html', { root: appDir }));
 app.use(express.static(appDir));
 
 async function authorize(request, response, next) {

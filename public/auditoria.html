@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClearDOM · Auditoría de accesibilidad</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/vendor/supabase.js"></script>
+  <script type="module" src="/app.js"></script>
+</head>
+<body class="audit-page">
+  <header class="masthead">
+    <div class="frame header-inner">
+      <a class="wordmark" href="/"><span class="brand-mark" aria-hidden="true"></span>ClearDOM</a>
+      <div class="session"><span id="connection" aria-live="polite">Conectando…</span><button id="logout" class="quiet" hidden>Cerrar sesión</button></div>
+    </div>
+  </header>
+  <main class="frame">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="intro-copy">
+        <h1 id="page-title">Auditoría de accesibilidad web</h1>
+        <p>Detecta barreras y corrígelas con el HTML de la página y referencias de WCAG 2.2.</p>
+      </div>
+    </section>
+    <section id="auth" class="entry" hidden aria-labelledby="auth-title">
+      <h2 id="auth-title">Inicia sesión</h2>
+      <form id="login">
+        <div class="field">
+          <label for="email">Correo electrónico</label>
+          <input id="email" type="email" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="password">Contraseña</label>
+          <input id="password" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="primary" type="submit">Entrar al tablero</button>
+      </form>
+    </section>
+    <div id="workspace" hidden>
+      <section class="scan-panel" aria-labelledby="scan-title">
+        <h2 id="scan-title">Nuevo escaneo</h2>
+        <form id="scan">
+          <label for="target">URL de la página</label>
+          <div class="scan-row">
+            <input id="target" type="url" placeholder="https://ejemplo.com" required maxlength="2048">
+            <button class="primary" type="submit">Escanear página</button>
+          </div>
+        </form>
+        <div class="sample-row">
+          <p>Comparar muestras</p>
+          <button type="button" class="quiet sample" data-sample="before">Muestra con fallos</button>
+          <button type="button" class="quiet sample" data-sample="fixed">Muestra corregida</button>
+        </div>
+      </section>
+      <section class="results" aria-labelledby="results-title">
+        <div class="results-heading">
+          <div><h2 id="results-title">Resultados</h2><p id="scan-summary" aria-live="polite">Los hallazgos aparecerán aquí después del escaneo.</p></div>
+          <button id="rescan" type="button" class="quiet" hidden>Volver a escanear</button>
+        </div>
+        <div id="report"></div>
+      </section>
+    </div>
+    <p id="notice" role="status"></p>
+  </main>
+</body>
+</html>
